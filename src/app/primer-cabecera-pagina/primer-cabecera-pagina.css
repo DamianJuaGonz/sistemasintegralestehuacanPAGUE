@@ -1,0 +1,393 @@
+/* Reset de márgenes no desead
+*/
+
+/* =========================================
+   1. CONFIGURACIÓN GENERAL
+========================================= */
+
+:host {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   2. CABECERA PRINCIPAL
+========================================= */
+
+.cabecera {
+  color: white;
+  width: 100%;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  &-contenido {
+    width: 100%;
+    max-width: 100%;
+    min-height: 260px;
+    margin: 0;
+    padding: 0 2rem;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+/* =========================================
+   3. CONTENEDOR DEL LOGO Y MENÚ
+========================================= */
+
+.logo-y-menu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  min-width: 0;
+  gap: 2rem;
+}
+
+/* =========================================
+   4. LOGO
+========================================= */
+/* =========================================
+   4. LOGO
+========================================= */
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 500px;
+  max-width: 500px;
+  height: 240px;
+
+  margin-left: 20px;
+  padding: 0;
+
+  flex: 0 1 360px;
+  min-width: 0;
+}
+
+.logo-imagen {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  max-width: 360px;
+  max-height: 320px;
+
+  object-fit: contain;
+}
+/*
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 500px;
+  max-width: 500px;
+  height: 240px;
+
+  margin-left: 20px;
+  padding: 0;
+
+  flex: 0 1 360px;
+  min-width: 0;
+}
+
+.logo-imagen {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  max-width: 360px;
+  max-height: 320px;
+
+  object-fit: contain;
+}
+*/
+/* =========================================
+   5. MENÚ PRINCIPAL
+========================================= */
+
+.menu-principal {
+  height: 100%;
+  min-width: 0;
+  
+}
+
+.menu-lista {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 1.5rem;
+
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  margin-right: 30px;
+
+  min-height: 250px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+
+  position: relative;
+  height: 100%;
+}
+
+.menu-boton {
+  color: gray;
+  font-family: 'Inter', sans-serif;
+
+  font-size: 1.5rem;
+  font-weight: 500;
+
+  cursor: pointer;
+  text-decoration: none;
+
+  background: none;
+  border: none;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 0.25rem;
+
+  white-space: nowrap;
+  position: relative;
+}
+
+/* Efecto al pasar el cursor */
+
+.menu-boton:hover::after {
+  content: '';
+
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+
+  width: 100%;
+  height: 3px;
+
+  background-color: gray;
+}
+
+/* =========================================
+   6. SUBMENÚ
+========================================= */
+
+.submenu {
+  display: none;
+
+  position: absolute;
+  top: 100%;
+  left: 0;
+
+  min-width: 220px;
+  padding: 0;
+
+  list-style: none;
+  background: #222;
+
+  z-index: 1000;
+}
+
+.menu-item:hover > .submenu {
+  display: block;
+}
+
+.submenu-item a {
+  display: block;
+
+  padding: 12px 15px;
+
+  color: #fff;
+  text-decoration: none;
+}
+
+.submenu-item a:hover {
+  background: #444;
+}
+
+/* =========================================
+   7. TABLETAS
+========================================= */
+
+@media (max-width: 992px) {
+
+  .cabecera-contenido {
+    padding: 0 1.5rem;
+    min-height: 170px;
+  }
+
+  .logo-y-menu {
+    gap: 1rem;
+  }
+
+.logo {
+  width: 280px;
+  height: 260px;
+
+  flex-basis: 280px;
+  margin-left: 0;
+}
+
+.logo-imagen {
+  max-width: 280px;
+  max-height: 260px;
+}
+  .menu-lista {
+    min-height: 170px;
+    gap: 1rem;
+  }
+
+  .menu-boton {
+    font-size: 1.2rem;
+  }
+}
+
+/* =========================================
+   8. CELULARES Y PANTALLAS PEQUEÑAS
+========================================= */
+
+@media (max-width: 768px) {
+
+  .cabecera-contenido {
+    min-height: auto;
+    height: auto;
+
+    padding: 1rem;
+  }
+
+  /* Colocamos logo y menú uno debajo del otro */
+
+  .logo-y-menu {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 0.5rem;
+  }
+
+  /* Reducimos el logo */
+
+.logo {
+  width: 240px;
+  height: 220px;
+
+  flex: none;
+  margin: 0;
+}
+
+.logo-imagen {
+  width: 100%;
+  height: 100%;
+
+  max-width: 240px;
+  max-height: 220px;
+}
+
+  /* Menú ocupa todo el ancho */
+
+  .menu-principal {
+    width: 100%;
+    height: auto;
+    margin-top: 0.5rem;
+  }
+
+  .menu-lista {
+    width: 100%;
+    min-height: auto;
+
+    display: flex;
+    flex-wrap: wrap;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 0.75rem 1rem;
+  }
+
+  .menu-item {
+    height: auto;
+    align-items: center;
+  }
+
+  .menu-boton {
+    font-size: 1.1rem;
+    padding: 0.5rem;
+
+    white-space: normal;
+    text-align: center;
+  }
+
+  .submenu {
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+/* =========================================
+   9. CELULARES PEQUEÑOS
+========================================= */
+
+@media (max-width: 480px) {
+
+  .cabecera-contenido {
+    padding: 0.75rem;
+  }
+
+.logo {
+  width: 200px;
+  height: 180px;
+}
+
+.logo-imagen {
+  max-width: 200px;
+  max-height: 180px;
+}
+  .menu-lista {
+    gap: 0.4rem;
+  }
+
+  .menu-item {
+    flex: 1 1 40%;
+    justify-content: center;
+  }
+
+  .menu-boton {
+    font-size: 0.95rem;
+    padding: 0.5rem 0.25rem;
+  }
+
+  .submenu {
+    min-width: 180px;
+  }
+}

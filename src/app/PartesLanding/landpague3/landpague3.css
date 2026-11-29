@@ -1,0 +1,172 @@
+
+/* CONTENEDOR GENERAL */
+.landpague3 {
+  width: 100%;
+  box-sizing: border-box;
+
+  /* CAMBIAR: espacio interior de toda la sección */
+  padding: 50px 6%;
+
+  /* CAMBIAR: color de fondo */
+  background-color: #ffffff;
+
+  text-align: center;
+}
+
+/* ==================================
+   TÍTULO PRINCIPAL SUPERIOR
+================================== */
+
+.titulo-principal {
+  font-weight: 800;
+
+  /* CAMBIAR: tamaño del título principal */
+  font-size: 32px;
+
+  /* CAMBIAR: tipo de fuente */
+  font-family: Arial, sans-serif;
+
+  color: #172033;
+  margin: 0 0 40px 0;
+}
+
+/* ==================================
+   DOS COLUMNAS
+================================== */
+
+.columnas {
+  display: flex;
+  justify-content: center;
+
+  /* CAMBIAR: separación entre columnas */
+  gap: 50px;
+
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.columna {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ==================================
+   TÍTULOS DE LAS COLUMNAS
+================================== */
+
+.titulo-columna {
+  font-weight: 800;
+
+  /* CAMBIAR: tamaño de los títulos de columnas */
+  font-size: 24px;
+
+  /* CAMBIAR: tipo de fuente */
+  font-family: Arial, sans-serif;
+
+  color: #172033;
+  margin: 0 0 12px 0;
+}
+
+/* ==================================
+   TEXTOS DE LAS COLUMNAS
+================================== */
+
+.texto-columna {
+  /* CAMBIAR: tamaño del texto */
+  font-size: 17px;
+
+  /* CAMBIAR: tipo de fuente */
+  font-family: Arial, sans-serif;
+
+  line-height: 1.6;
+  color: #555555;
+  margin: 0;
+}
+
+/* ==================================
+   SECCIÓN INFERIOR
+================================== */
+
+.seccion-inferior {
+  margin-top: 55px;
+}
+
+.titulo-inferior {
+  font-weight: 800;
+
+  /* CAMBIAR: tamaño del segundo título principal */
+  font-size: 30px;
+
+  /* CAMBIAR: tipo de fuente */
+  font-family: Arial, sans-serif;
+
+  color: #172033;
+  margin: 0 0 15px 0;
+}
+
+.texto-inferior {
+  /* CAMBIAR: tamaño del texto inferior */
+  font-size: 17px;
+
+  /* CAMBIAR: tipo de fuente */
+  font-family: Arial, sans-serif;
+
+  line-height: 1.6;
+  color: #555555;
+  margin: 0 auto;
+
+  /* Limita el ancho para facilitar dos líneas */
+  max-width: 650px;
+}
+
+/* ==================================
+   RESPONSIVE PARA CELULARES
+================================== */
+
+@media (max-width: 768px) {
+
+  .landpague3 {
+    /* CAMBIAR: padding en celulares */
+    padding: 35px 5%;
+  }
+
+  .titulo-principal {
+    /* CAMBIAR: tamaño del título en celular */
+    font-size: 25px;
+
+    margin-bottom: 30px;
+  }
+
+  .columnas {
+    flex-direction: column;
+
+    /* CAMBIAR: separación vertical en celular */
+    gap: 30px;
+  }
+
+  .titulo-columna {
+    /* CAMBIAR: títulos de columnas en celular */
+    font-size: 21px;
+  }
+
+  .texto-columna {
+    /* CAMBIAR: textos de columnas en celular */
+    font-size: 15px;
+  }
+
+  .seccion-inferior {
+    margin-top: 40px;
+  }
+
+  .titulo-inferior {
+    /* CAMBIAR: segundo título en celular */
+    font-size: 24px;
+  }
+
+  .texto-inferior {
+    /* CAMBIAR: texto inferior en celular */
+    font-size: 15px;
+  }
+
+}

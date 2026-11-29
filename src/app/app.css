@@ -1,0 +1,391 @@
+/* Elimina márgenes predeterminados del navegador */
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 100vh;
+}
+
+/* Reset para todos los elementos (opcional pero recomendado) */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+:host {
+  display: block;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+
+
+
+
+/* =========================================
+   WHATSAPP FLOTANTE
+========================================= */
+
+.whatsapp-container {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  z-index: 99999;
+
+  font-family: 'Inter', sans-serif;
+}
+
+/* =========================================
+   MENSAJE AUTOMÁTICO
+========================================= */
+
+.whatsapp-mensaje {
+  position: relative;
+
+  background: #ffffff;
+  color: #222222;
+
+  padding: 15px 35px 15px 18px;
+
+  border-radius: 14px;
+
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.12),
+    0 1px 4px rgba(0, 0, 0, 0.08);
+
+  max-width: 260px;
+
+  animation: whatsapp-aparecer 0.5s ease forwards;
+}
+
+/* Contenido del mensaje */
+
+.whatsapp-mensaje-contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.whatsapp-mensaje-titulo {
+  font-size: 15px;
+  font-weight: 700;
+  color: #222222;
+}
+
+.whatsapp-mensaje-texto {
+  font-size: 13px;
+  color: #666666;
+}
+
+.whatsapp-mensaje-cta {
+  font-size: 12px;
+  font-weight: 600;
+  color: #25D366;
+
+  margin-top: 5px;
+}
+
+/* =========================================
+   BOTÓN CERRAR
+========================================= */
+
+.whatsapp-cerrar {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+
+  width: 23px;
+  height: 23px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 50%;
+
+  background: transparent;
+
+  color: #888888;
+  font-size: 20px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.whatsapp-cerrar:hover {
+  background: #f0f0f0;
+  color: #222222;
+}
+
+/* =========================================
+   BOTÓN WHATSAPP
+========================================= */
+
+.whatsapp-flotante {
+  position: relative;
+
+  width: 65px;
+  height: 65px;
+  flex-shrink: 0;
+
+  background: #25D366;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow: 0 5px 18px rgba(37, 211, 102, 0.35);
+
+  text-decoration: none;
+
+  animation: whatsapp-pulso 2.5s infinite;
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease;
+}
+
+.whatsapp-flotante img {
+  width: 38px;
+  height: 38px;
+
+  object-fit: contain;
+}
+
+/* Hover */
+
+.whatsapp-flotante:hover {
+  transform: scale(1.12);
+  background: #1ebe5d;
+}
+
+/* =========================================
+   INDICADOR
+========================================= */
+
+.whatsapp-indicador {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+
+  width: 13px;
+  height: 13px;
+
+  background: #ff3b30;
+  border: 2px solid #ffffff;
+
+  border-radius: 50%;
+}
+
+/* =========================================
+   ANIMACIÓN DE APARICIÓN DEL MENSAJE
+========================================= */
+
+@keyframes whatsapp-aparecer {
+
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+}
+
+/* =========================================
+   PULSO DEL BOTÓN
+========================================= */
+
+@keyframes whatsapp-pulso {
+
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45);
+  }
+
+  70% {
+    box-shadow: 0 0 0 13px rgba(37, 211, 102, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+
+}
+
+/* =========================================
+   TABLETAS
+========================================= */
+
+@media (max-width: 768px) {
+
+  .whatsapp-container {
+    right: 18px;
+    bottom: 20px;
+    gap: 10px;
+  }
+
+  .whatsapp-flotante {
+    width: 58px;
+    height: 58px;
+  }
+
+  .whatsapp-flotante img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .whatsapp-mensaje {
+    max-width: 230px;
+    padding: 12px 32px 12px 14px;
+  }
+
+}
+
+/* =========================================
+   CELULARES
+========================================= */
+
+@media (max-width: 480px) {
+
+  .whatsapp-container {
+    right: 15px;
+    bottom: 15px;
+    gap: 8px;
+  }
+
+  .whatsapp-flotante {
+    width: 55px;
+    height: 55px;
+  }
+
+  .whatsapp-flotante img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .whatsapp-mensaje {
+    max-width: 205px;
+    padding: 11px 30px 11px 12px;
+    border-radius: 12px;
+  }
+
+  .whatsapp-mensaje-titulo {
+    font-size: 13px;
+  }
+
+  .whatsapp-mensaje-texto {
+    font-size: 11px;
+  }
+
+  .whatsapp-mensaje-cta {
+    font-size: 11px;
+  }
+
+}
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .whatsapp-flotante {
+    animation: none;
+    transition: none;
+  }
+
+  .whatsapp-mensaje {
+    animation: none;
+  }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   CÓDIGO QR DE WHATSAPP
+========================================= */
+
+.whatsapp-mensaje {
+  max-width: 250px;
+}
+
+.whatsapp-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+
+  margin-top: 12px;
+  padding-top: 12px;
+
+  border-top: 1px solid #eeeeee;
+
+  gap: 6px;
+}
+
+.whatsapp-qr img {
+  width: 135px;
+  height: 135px;
+
+  padding: 5px;
+
+  background: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 8px;
+
+  object-fit: contain;
+}
+
+.whatsapp-qr-titulo {
+  font-size: 13px;
+  font-weight: 700;
+  color: #222222;
+}
+
+.whatsapp-qr-texto {
+  font-size: 11px;
+  color: #777777;
+  line-height: 1.4;
+}
+
+/* Ajuste para celulares */
+
+@media (max-width: 480px) {
+
+  .whatsapp-mensaje {
+    max-width: 205px;
+  }
+
+  .whatsapp-qr img {
+    width: 105px;
+    height: 105px;
+  }
+
+}

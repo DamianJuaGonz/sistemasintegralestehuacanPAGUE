@@ -1,0 +1,81 @@
+<!-- BOTÓN FLOTANTE DE WHATSAPP -->
+<div class="whatsapp-container">
+
+  <!-- MENSAJE AUTOMÁTICO -->
+  @if (mostrarMensajeWhatsApp && !mensajeWhatsAppCerrado) {
+
+    <div class="whatsapp-mensaje">
+
+      <!-- BOTÓN PARA CERRAR -->
+      <button
+        class="whatsapp-cerrar"
+        type="button"
+        (click)="cerrarMensajeWhatsApp()"
+        aria-label="Cerrar mensaje"
+      >
+        &times;
+      </button>
+
+      <!-- TEXTO -->
+      <div class="whatsapp-mensaje-contenido">
+
+        <span class="whatsapp-mensaje-titulo">
+          ¿Necesitas ayuda?
+        </span>
+
+        <span class="whatsapp-mensaje-texto">
+          Estamos para atenderte
+        </span>
+
+        <span class="whatsapp-mensaje-cta">
+          Escríbenos por WhatsApp
+        </span>
+
+        <!-- CÓDIGO QR -->
+
+        <!--        <div class="whatsapp-qr">
+
+  <img
+    [src]="codigoQRWhatsApp"
+    alt="Código QR para contactar por WhatsApp"
+    width="150"
+    height="150"
+  >
+
+  <span class="whatsapp-qr-titulo">
+    Escanea el código QR
+  </span>
+
+  <span class="whatsapp-qr-texto">
+    Y escríbenos directamente por WhatsApp
+  </span>
+
+</div>
+-->
+
+      </div>
+
+    </div>
+
+  }
+
+  <!-- BOTÓN DE WHATSAPP -->
+  <a
+    href="https://wa.me/52XXXXXXXXXX?text=Hola,%20me%20gustaría%20recibir%20información%20sobre%20sus%20créditos."
+    class="whatsapp-flotante"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contactar por WhatsApp"
+    title="Contactar por WhatsApp"
+  >
+
+    <img
+      src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+      alt=""
+    >
+
+    <span class="whatsapp-indicador"></span>
+
+  </a>
+
+</div>

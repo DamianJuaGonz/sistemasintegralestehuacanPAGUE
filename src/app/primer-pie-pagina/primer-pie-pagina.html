@@ -1,0 +1,29 @@
+<footer class="footer">
+  <div class="footer-contenido">
+    <div class="logo-derechos">
+      <img src="icon/LOGO.png" alt="MYJ Asesores Financieros" class="logo">
+      <p class="derechos">Derechos reservados © 2025 MYJ Asesores Financieros</p>
+    </div>
+
+    <div class="redes-contacto">
+      <div class="redes-sociales">
+
+
+        
+        @for (red of redesSociales; track red.nombre) {
+          <a [href]="red.url" >
+          <img [src]="red.icono" [alt]="red.nombre" class="icono-red" >
+        </a>
+        }
+
+
+      </div>
+      
+      <div class="informacion-contacto">
+        @for (info of informacionContacto; track info.texto) {
+          <p class="info-item">{{info.texto}}</p>
+        }
+      </div>
+    </div>
+  </div>
+</footer>

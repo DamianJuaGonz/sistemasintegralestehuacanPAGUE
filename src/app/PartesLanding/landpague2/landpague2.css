@@ -1,0 +1,277 @@
+
+/* =========================================
+   1. CONFIGURACIÓN GENERAL
+========================================= */
+
+:host {
+  display: block;
+  width: 100%;
+
+  background: #ffffff;
+
+  box-sizing: border-box;
+}
+
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
+
+
+/* =========================================
+   2. CONTENEDOR PRINCIPAL
+========================================= */
+
+.seguridad-seccion {
+  width: 100%;
+  max-width: 1250px;
+
+  margin: 0 auto;
+
+  padding: 50px 35px;
+
+  background: #ffffff;
+}
+
+
+/* =========================================
+   3. TÍTULO PRINCIPAL
+========================================= */
+
+/* CAMBIAR AQUÍ:
+   font-size: tamaño del título.
+   font-family: tipo de letra.
+   font-weight: grosor de la letra.
+*/
+
+.seguridad-titulo {
+  font-family: 'Inter', sans-serif;
+
+  font-size: 30px;
+  font-weight: 800;
+
+  color: #222222;
+
+  text-align: center;
+
+  margin: 0 0 45px 0;
+
+  line-height: 1.3;
+}
+
+
+/* =========================================
+   4. FILAS DE CONTENIDO
+========================================= */
+
+.seguridad-fila {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr)
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: 22px;
+
+  width: 100%;
+
+  margin-bottom: 45px;
+}
+
+
+/* =========================================
+   5. ELEMENTOS INDIVIDUALES
+========================================= */
+
+.seguridad-elemento {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+  width: 100%;
+}
+
+
+/* =========================================
+   6. IMÁGENES
+========================================= */
+
+.seguridad-imagen {
+  display: block;
+
+  width: 100%;
+  max-width: 230px;
+
+  height: 420px;
+
+  object-fit: cover;
+
+  border-radius: 12px;
+
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+
+  transition: transform 0.3s ease;
+}
+
+.seguridad-imagen:hover {
+  transform: scale(1.04);
+}
+
+
+/* =========================================
+   7. TEXTOS EN NEGRITAS
+========================================= */
+
+/* CAMBIAR AQUÍ:
+   font-size: tamaño de los textos.
+   font-family: tipo de letra.
+   font-weight: grosor de la letra.
+*/
+
+.seguridad-texto {
+  font-family: 'Inter', sans-serif;
+
+  font-size: 17px;
+  font-weight: 700;
+
+  color: #333333;
+
+  line-height: 1.5;
+
+  text-align: center;
+
+  margin: 0;
+
+  padding: 5px;
+}
+
+
+/* =========================================
+   8. VIDEOS
+========================================= */
+
+/* CAMBIAR AQUÍ:
+   max-width: ancho máximo de cada video.
+   height: altura del video.
+   border-radius: redondeado de las esquinas.
+*/
+
+.seguridad-video {
+  display: block;
+
+  width: 100%;
+  max-width: 230px;
+
+  height: 420px;
+
+  object-fit: cover;
+
+  border-radius: 12px;
+
+  background: #000000;
+
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+}
+
+
+/* =========================================
+   9. TABLETAS
+========================================= */
+
+@media (max-width: 992px) {
+  .seguridad-fila {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .seguridad-seccion {
+    padding: 40px 22px;
+  }
+
+  .seguridad-titulo {
+    font-size: 26px;
+    margin-bottom: 35px;
+  }
+ 
+
+  .seguridad-imagen,
+  .seguridad-video {
+    height: 380px;
+  }
+
+  .seguridad-texto {
+    font-size: 14px;
+  }
+
+}
+
+
+/* =========================================
+   10. CELULARES
+========================================= */
+
+@media (max-width: 600px) {
+  .seguridad-fila {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .seguridad-seccion {
+    padding: 30px 18px;
+  }
+
+  .seguridad-titulo {
+    font-size: 23px;
+
+    margin-bottom: 30px;
+  }
+
+  /* Dos columnas para cada fila */
+
+
+   .seguridad-imagen,
+  .seguridad-video {
+    height: 300px;
+  }
+
+  .seguridad-texto {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+}
+
+
+/* =========================================
+   11. CELULARES PEQUEÑOS
+========================================= */
+
+@media (max-width: 360px) {
+  .seguridad-imagen,
+  .seguridad-video {
+    height: 250px;
+  }
+}
+  .seguridad-seccion {
+    padding: 25px 12px;
+  }
+
+  .seguridad-titulo {
+    font-size: 20px;
+  }
+
+  .seguridad-fila {
+    gap: 15px 8px;
+  }
+
+
+  .seguridad-texto {
+    font-size: 12px;
+  }
+
+

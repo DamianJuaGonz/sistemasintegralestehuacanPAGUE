@@ -1,0 +1,60 @@
+<header class="cabecera" style="background-image: url('asets/img/FondoCabeceraCHANGE.webp');">
+  <div  class="cabecera-contenido" >
+    <div class="logo-y-menu">
+
+
+
+      <a routerLink="/admin" class="logo">
+
+        
+        <img src="asets/img/CabeSistInt.png" class="logo-imagen">
+      </a>
+      
+<nav class="menu-principal">
+
+  <ul class="menu-lista">
+
+    @for (item of menuItems; track item.title) {
+
+      <li class="menu-item">
+
+        <a [routerLink]="item.path" class="menu-boton">
+          {{ item.title }}
+
+          @if (item.children?.length) {
+            <span class="flecha"></span>
+          }
+        </a>
+
+        @if (item.children?.length) {
+          <ul class="submenu">
+
+            @for (subitem of item.children; track subitem.title) {
+
+              <li class="submenu-item">
+                <a [routerLink]="subitem.path">
+                  {{ subitem.title }}
+                </a>
+              </li>
+
+            }
+
+          </ul>
+        }
+
+      </li>
+
+    }
+
+  </ul>
+
+</nav>
+
+    </div>
+    
+    <div class="acciones">
+
+ 
+    </div>
+  </div> 
+</header>
