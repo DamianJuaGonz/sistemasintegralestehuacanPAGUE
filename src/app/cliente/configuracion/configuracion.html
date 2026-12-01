@@ -1,0 +1,42 @@
+<div style="width:600px;margin:40px auto;padding:24px;border:1px solid #888;font-family:Arial;">
+      <h2>⚙️ Configuración de cuenta</h2>
+      <p><a routerLink="/cliente/perfil">← Volver al panel</a></p>
+
+      <!-- =============== EDITAR DATOS =============== -->
+      <h3>Editar datos</h3>
+      @for (f of campos; track f.key) {
+        <label style="display:block;margin-top:6px;">{{ f.label }}</label>
+        <input [type]="f.type" [(ngModel)]="datos[f.key]" style="width:100%;padding:4px;" />
+      }
+      <button (click)="guardarDatos()" style="margin-top:12px;padding:8px 14px;">
+        Guardar cambios
+      </button>
+      @if (msgDatos()) { <p style="color:green;">{{ msgDatos() }}</p> }
+
+      <hr style="margin:24px 0;" />
+
+      <!-- =============== CAMBIAR CONTRASEÑA =============== -->
+      <h3>Cambiar contraseña</h3>
+      <label>Contraseña actual</label>
+      <input type="password" [(ngModel)]="pass.actual" style="width:100%;padding:4px;" />
+      <label>Nueva contraseña</label>
+      <input type="password" [(ngModel)]="pass.nueva" style="width:100%;padding:4px;" />
+      <label>Confirmar nueva</label>
+      <input type="password" [(ngModel)]="pass.confirmacion" style="width:100%;padding:4px;" />
+      <button (click)="cambiarPass()" style="margin-top:12px;padding:8px 14px;">
+        Actualizar contraseña
+      </button>
+      @if (msgPass()) { <p style="color:green;">{{ msgPass() }}</p> }
+
+      <hr style="margin:24px 0;" />
+
+      <!-- =============== DARSE DE BAJA =============== -->
+      <h3 style="color:darkred;">Darse de baja</h3>
+      <p>Esta acción elimina tu cuenta permanentemente.</p>
+      <label>Confirma tu contraseña</label>
+      <input type="password" [(ngModel)]="passBaja" style="width:100%;padding:4px;" />
+      <button (click)="baja()" style="margin-top:12px;padding:8px 14px;background:#c00;color:#fff;">
+        Eliminar mi cuenta
+      </button>
+      @if (msgBaja()) { <p style="color:darkred;">{{ msgBaja() }}</p> }
+    </div>

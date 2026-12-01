@@ -1,0 +1,21 @@
+  <div style="width:600px;margin:40px auto;padding:24px;border:2px solid green;font-family:Arial;">
+      <h2>Panel del Cliente</h2>
+
+      @if (cliente()) {
+        <p><b>Bienvenido:</b> {{ cliente()!.nombre }}</p>
+        <p><b>Correo:</b> {{ cliente()!.correo_contacto }}</p>
+        <p><b>Empresa:</b> {{ cliente()!.empresa || '-' }}</p>
+        <p><b>Registrado:</b> {{ cliente()!.fecha_registro }} {{ cliente()!.hora_registro }}</p>
+
+        <button routerLink="/cliente/configuracion" style="padding:8px 14px;margin-top:10px;">
+          ⚙️ Configuración
+        </button>
+        <button (click)="salir()" style="padding:8px 14px;margin-left:8px;">
+          Cerrar sesión
+        </button>
+      } @else {
+        <p>Cargando...</p>
+      }
+
+      @if (error()) { <p style="color:red;">{{ error() }}</p> }
+    </div>
