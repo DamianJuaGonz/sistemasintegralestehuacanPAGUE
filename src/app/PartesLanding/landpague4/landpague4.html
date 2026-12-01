@@ -1,1 +1,102 @@
-<p>landpague4 works!</p>
+
+<section class="landpague4">
+
+  <!-- CONTENEDOR DE LAS DOS IMÁGENES -->
+  <div class="galeria">
+
+    <!-- IMAGEN 1 -->
+    <div class="elemento-galeria">
+
+      <img
+        src="asets/img/imgSIT3.webp"
+        alt="Sistema de cámaras de seguridad"
+        class="imagen-galeria"
+        (click)="abrirVisualizador(0)"
+      />
+
+      <h3 class="titulo-imagen">
+        Cámaras de seguridad
+      </h3>
+
+      <p class="texto-imagen">
+        Sistemas modernos de videovigilancia
+        para proteger tus instalaciones y
+        mantener todo bajo supervisión.
+      </p>
+
+    </div>
+
+    <!-- IMAGEN 2 -->
+    <div class="elemento-galeria">
+
+      <img
+        src="asets/img/imgSIT4.webp"
+        alt="Sistema de control de acceso"
+        class="imagen-galeria"
+        (click)="abrirVisualizador(1)"
+      />
+
+      <h3 class="titulo-imagen">
+        Control de acceso
+      </h3>
+
+      <p class="texto-imagen">
+        Tecnología inteligente para controlar
+        y supervisar los accesos de manera
+        segura y eficiente.
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- VISUALIZADOR DE IMÁGENES -->
+  <div
+    class="visualizador"
+    *ngIf="visualizadorAbierto"
+    (click)="cerrarVisualizador()"
+  >
+
+    <!-- BOTÓN CERRAR -->
+    <button
+      class="cerrar"
+      (click)="cerrarVisualizador(); $event.stopPropagation()"
+      aria-label="Cerrar visualizador"
+    >
+      &times;
+    </button>
+
+    <!-- BOTÓN IMAGEN ANTERIOR -->
+    <button
+      class="navegacion anterior"
+      (click)="imagenAnterior($event)"
+      aria-label="Imagen anterior"
+    >
+      &#10094;
+    </button>
+
+    <!-- IMAGEN AMPLIADA -->
+    <img
+      [src]="imagenes[imagenActual].src"
+      [alt]="imagenes[imagenActual].alt"
+      class="imagen-ampliada"
+      (click)="$event.stopPropagation()"
+    />
+
+    <!-- BOTÓN IMAGEN SIGUIENTE -->
+    <button
+      class="navegacion siguiente"
+      (click)="imagenSiguiente($event)"
+      aria-label="Imagen siguiente"
+    >
+      &#10095;
+    </button>
+
+    <!-- CONTADOR DE IMÁGENES -->
+    <div class="contador">
+      {{ imagenActual + 1 }} / {{ imagenes.length }}
+    </div>
+
+  </div>
+
+</section>

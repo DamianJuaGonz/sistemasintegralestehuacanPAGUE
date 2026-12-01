@@ -1,85 +1,93 @@
-//import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
-import { FormsModule } from '@angular/forms';
+//import {  FondoCabeceraCHANGE } from './../../../public/asets/img';
 
 @Component({
   selector: 'app-primer-cabecera-pagina',
-    imports: [CommonModule, RouterModule, FormsModule],
+  standalone: true,
+  imports: [CommonModule, RouterModule],
   templateUrl: './primer-cabecera-pagina.html',
-  styleUrl: './primer-cabecera-pagina.css',
+  styleUrl: './primer-cabecera-pagina.css'
 })
 export class PrimerCabeceraPagina {
+
+  // =====================================
+  // MENÚ PRINCIPAL
+  // =====================================
+
   menuItems = [
-    { title: 'Sistemas integrales', path: '/' },
-    { title: 'instalaciones', path: '/' ,
-        children: [
-      { title: 'camara de seguridad', path: '/videovigilancia' },
-      { title: 'videoporteros', path: '/control-acceso' },
-      { title: 'cable estructurado', path: '/redes' }
-    ],
+    {
+      title: 'Sistemas integrales',
+      path: '/'
     },
-    { title: 'Alarma', path: '/' ,  children: [
-      { title: 'cercos electricos', path: '/videovigilancia' },
-      
-    ],},
-    { title: 'Productos', path: '/unete', 
-        
+    {
+      title: 'Instalaciones',
+      path: '/',
+      children: [
+        { title: 'Cámaras de seguridad', path: '/videovigilancia' },
+        { title: 'Videoporteros', path: '/control-acceso' },
+        { title: 'Cable estructurado', path: '/redes' }
+      ]
+    },
+    {
+      title: 'Alarma',
+      path: '/',
+      children: [
+        { title: 'Cercos eléctricos', path: '/videovigilancia' }
+      ]
+    },
+    {
+      title: 'Productos',
+      path: '/unete'
     }
   ];
 
-    
+  // =====================================
+  // MENÚ DE USUARIO
+  // =====================================
 
-  searchTerm: string = '';
-  showSuggestions: boolean = false;
-  filteredItems: any[] = [];
-  private hideSuggestionsTimeout: any;
+  userMenuItems = [
+    { title: 'Registrar cliente', path: '/registrar-cliente' },
+    { title: 'Login Cliente', path: '/login-cliente' },
+    { title: 'Login Admin', path: '/login-admin' }
+  ];
+
+  // Estados de los menús
+
+  menuMovilAbierto = false;
+  menuUsuarioAbierto = false;
 
   constructor(private router: Router) {}
 
-  onSearchInput() {
-    if (this.searchTerm.trim().length > 0) {
-      this.filteredItems = this.menuItems.filter(item =>
-        item.title.toLowerCase().includes(this.searchTerm.toLowerCase())
-      );
-      this.showSuggestions = true;
-    } else {
-      this.filteredItems = [];
-      this.showSuggestions = false;
+  // =====================================
+  // ABRIR / CERRAR MENÚS
+  // =====================================
+
+  toggleMenuMovil(): void {
+    this.menuMovilAbierto = !this.menuMovilAbierto;
+
+    if (this.menuMovilAbierto) {
+      this.menuUsuarioAbierto = false;
     }
   }
 
-  selectItem(item: any) {
-    this.router.navigate([item.path]);
-    this.searchTerm = '';
-    this.showSuggestions = false;
-    clearTimeout(this.hideSuggestionsTimeout);
-  }
+  toggleMenuUsuario(): void {
+    this.menuUsuarioAbierto = !this.menuUsuarioAbierto;
 
-  onSearchClick() {
-    if (this.filteredItems.length > 0) {
-      this.selectItem(this.filteredItems[0]);
+    if (this.menuUsuarioAbierto) {
+      this.menuMovilAbierto = false;
     }
   }
 
-  // Método actualizado para manejar correctamente el tipo de evento
-  onKeyPress(event: Event) {
-    const keyboardEvent = event as KeyboardEvent;
-    if (keyboardEvent.key === 'Enter' && this.filteredItems.length > 0) {
-      this.selectItem(this.filteredItems[0]);
-    }
+  cerrarMenus(): void {
+    this.menuMovilAbierto = false;
+    this.menuUsuarioAbierto = false;
   }
 
-  onFocus() {
-    if (this.searchTerm) {
-      this.showSuggestions = true;
-    }
-  }
-
-  onBlur() {
-    this.hideSuggestionsTimeout = setTimeout(() => {
-      this.showSuggestions = false;
-    }, 200);
+  navegar(path: string): void {
+    this.router.navigate([path]);
+    this.cerrarMenus();
   }
 }

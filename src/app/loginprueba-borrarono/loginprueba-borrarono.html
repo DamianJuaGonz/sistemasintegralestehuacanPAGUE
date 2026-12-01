@@ -1,0 +1,43 @@
+<h2>CRUD Usuarios</h2>
+
+<p *ngIf="errorMsg" style="color:red">{{ errorMsg }}</p>
+
+<h3>{{ editandoId === null ? 'Crear usuario' : 'Editar usuario #' + editandoId }}</h3>
+<form (ngSubmit)="guardar()">
+  <input [(ngModel)]="form.nombre" name="nombre" placeholder="Nombre" required />
+  <input [(ngModel)]="form.email" name="email" type="email" placeholder="Email" required />
+  <input [(ngModel)]="form.edad" name="edad" type="number" placeholder="Edad" />
+  <input
+    [(ngModel)]="form.password"
+    name="password"
+    type="password"
+    [placeholder]="editandoId === null ? 'Password' : 'Nuevo password (opcional)'"
+    [required]="editandoId === null"
+  />
+  <button type="submit">{{ editandoId === null ? 'Crear' : 'Actualizar' }}</button>
+  <button type="button" *ngIf="editandoId !== null" (click)="reset()">Cancelar</button>
+</form>
+
+<hr />
+
+<h3>Listado</h3>
+<table border="1" cellpadding="5">
+  <thead>
+    <tr>
+      <th>ID</th><th>Nombre</th><th>Email</th><th>Edad</th><th>Creado</th><th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let u of usuarios">
+      <td>{{ u.id }}</td>
+      <td>{{ u.nombre }}</td>
+      <td>{{ u.email }}</td>
+      <td>{{ u.edad }}</td>
+      <td>{{ u.created_at }}</td>
+      <td>
+        <button (click)="editar(u)">Editar</button>
+        <button (click)="eliminar(u)">Eliminar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

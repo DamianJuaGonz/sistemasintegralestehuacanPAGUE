@@ -5,9 +5,12 @@ import { PrimerSpseudoPieMapaPAGINA } from './primer-spseudo-pie-mapa-pagina/pri
 import { PrimerCabeceraPagina } from './primer-cabecera-pagina/primer-cabecera-pagina';
 import { OnInit, OnDestroy } from '@angular/core';
 import { WhatsappButton } from './whatsapp-button/whatsapp-button';
+import { Mascotasx } from './mascotasx/mascotasx';
+import { LoginpruebaBORRARONO } from './loginprueba-borrarono/loginprueba-borrarono';
+
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet,PrimerPiePagina,PrimerSpseudoPieMapaPAGINA,PrimerCabeceraPagina,WhatsappButton ],
+  imports: [LoginpruebaBORRARONO,RouterOutlet,Mascotasx ,PrimerPiePagina,PrimerSpseudoPieMapaPAGINA,PrimerCabeceraPagina,WhatsappButton],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

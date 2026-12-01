@@ -1,0 +1,51 @@
+<h2>CRUD Mascotas</h2>
+
+<!-- Formulario agregar / editar -->
+<h3>{{ modoEdicion ? 'Editar mascota' : 'Agregar mascota' }}</h3>
+<form (ngSubmit)="guardar()">
+  <input [(ngModel)]="mascota.nombre" name="nombre" placeholder="Nombre" required />
+  <input [(ngModel)]="mascota.raza" name="raza" placeholder="Raza" required />
+  <input [(ngModel)]="mascota.edad" name="edad" type="number" placeholder="Edad" />
+  <button type="submit">{{ modoEdicion ? 'Actualizar' : 'Agregar' }}</button>
+  <button type="button" *ngIf="modoEdicion" (click)="resetFormulario()">Cancelar</button>
+</form>
+
+<hr />
+
+<!-- Buscar por id -->
+<h3>Buscar por ID</h3>
+<input [(ngModel)]="idBuscar" type="number" placeholder="ID" />
+<button (click)="buscarPorId()">Buscar</button>
+<p *ngIf="mascotaEncontrada">
+  Encontrada: {{ mascotaEncontrada.nombre }} - {{ mascotaEncontrada.raza }} - {{ mascotaEncontrada.edad }} años
+</p>
+
+<hr />
+
+<!-- Listado -->
+<h3>Listado</h3>
+<table border="1" cellpadding="5">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Raza</th>
+      <th>Edad</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let m of mascotas">
+      <td>{{ m.id }}</td>
+      <td>{{ m.nombre }}</td>
+      <td>{{ m.raza }}</td>
+      <td>{{ m.edad }}</td>
+      <td>
+        <button (click)="editar(m)">Editar</button>
+        <button (click)="eliminar(m)">Eliminar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<button (click)="cargarMascotas()">Recargar lista</button>

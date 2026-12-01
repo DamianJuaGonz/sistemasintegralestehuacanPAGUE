@@ -1,60 +1,160 @@
 <header class="cabecera" style="background-image: url('asets/img/FondoCabeceraCHANGE.webp');">
-  <div  class="cabecera-contenido" >
-    <div class="logo-y-menu">
+
+  <div class="cabecera-contenido">
+
+    <!-- =================================
+         LOGO
+    ================================== -->
+
+    <a routerLink="/admin"
+       class="logo"
+       (click)="cerrarMenus()">
+
+      <img
+        src="asets/img/CabeSistInt.png"
+        class="logo-imagen"
+        alt="Sistemas Integrales Tehuacán">
+
+    </a>
 
 
+    <!-- =================================
+         BOTÓN MENÚ MÓVIL
+    ================================== -->
 
-      <a routerLink="/admin" class="logo">
+    <button
+      class="boton-hamburguesa"
+      (click)="toggleMenuMovil()"
+      [attr.aria-expanded]="menuMovilAbierto"
+      aria-label="Abrir menú principal">
 
-        
-        <img src="asets/img/CabeSistInt.png" class="logo-imagen">
-      </a>
-      
-<nav class="menu-principal">
+      <span></span>
+      <span></span>
+      <span></span>
 
-  <ul class="menu-lista">
+    </button>
 
-    @for (item of menuItems; track item.title) {
 
-      <li class="menu-item">
+    <!-- =================================
+         MENÚ PRINCIPAL
+    ================================== -->
 
-        <a [routerLink]="item.path" class="menu-boton">
-          {{ item.title }}
+    <nav
+      class="menu-principal"
+      [class.menu-abierto]="menuMovilAbierto">
 
-          @if (item.children?.length) {
-            <span class="flecha"></span>
-          }
-        </a>
+      <ul class="menu-lista">
 
-        @if (item.children?.length) {
-          <ul class="submenu">
+        @for (item of menuItems; track item.title) {
 
-            @for (subitem of item.children; track subitem.title) {
+          <li class="menu-item">
 
-              <li class="submenu-item">
-                <a [routerLink]="subitem.path">
-                  {{ subitem.title }}
-                </a>
-              </li>
+            <a
+              [routerLink]="item.path"
+              class="menu-boton"
+              (click)="cerrarMenus()">
+
+              {{ item.title }}
+
+              @if (item.children?.length) {
+                <span class="flecha"></span>
+              }
+
+            </a>
+
+            @if (item.children?.length) {
+
+              <ul class="submenu">
+
+                @for (subitem of item.children; track subitem.title) {
+
+                  <li>
+                    <a
+                      [routerLink]="subitem.path"
+                      (click)="cerrarMenus()">
+
+                      {{ subitem.title }}
+
+                    </a>
+                  </li>
+
+                }
+
+              </ul>
 
             }
 
-          </ul>
+          </li>
+
         }
 
-      </li>
+      </ul>
 
-    }
+    </nav>
 
-  </ul>
 
-</nav>
+    <!-- =================================
+         BOTÓN DE USUARIO Y SUBMENÚ
+    ================================== -->
 
-    </div>
-    
     <div class="acciones">
 
- 
+      <button
+        class="boton-usuario"
+        (click)="toggleMenuUsuario()"
+        [attr.aria-expanded]="menuUsuarioAbierto"
+        aria-label="Abrir opciones de usuario">
+
+        <!-- Icono de usuario -->
+
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round">
+
+          <circle cx="12" cy="8" r="4"></circle>
+
+          <path d="M5 21v-2a7 7 0 0 1 14 0v2"></path>
+
+        </svg>
+
+        <span class="flecha-usuario"></span>
+
+      </button>
+
+
+      <!-- Submenú de usuario -->
+
+      @if (menuUsuarioAbierto) {
+
+        <ul class="submenu-usuario">
+
+          @for (item of userMenuItems; track item.title) {
+
+            <li>
+
+              <a
+                [routerLink]="item.path"
+                (click)="cerrarMenus()">
+
+                {{ item.title }}
+
+              </a>
+
+            </li>
+
+          }
+
+        </ul>
+
+      }
+
     </div>
-  </div> 
+
+  </div>
+
 </header>
