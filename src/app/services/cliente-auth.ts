@@ -25,7 +25,7 @@ interface LoginResp { success: boolean; token: string; cliente: Cliente; }
 export class ClienteAuth 
  {
   private http = inject(HttpClient);
-  private API  = 'http://localhost/server';
+  private API  = 'http://localhost/server/Clientes';
 
   // -------- Sesión --------
   login(correo_contacto: string, contrasena: string): Observable<LoginResp> {
@@ -37,11 +37,25 @@ export class ClienteAuth
         }
       }));
   }
-
+/*
   logout(): void {
     localStorage.removeItem('cli_token');
     localStorage.removeItem('cli_user');
   }
+*/
+ 
+logout(): void {
+  const token = this.getToken();
+  if (token) {
+    // Invalida token en BD (no bloqueamos la UI si falla)
+    this.http.post(`${this.API}/clientes_logout.php`, {}, { headers: this.authHeaders() })
+      .subscribe({ next: () => {}, error: () => {} });
+  }
+  localStorage.removeItem('cli_token');
+  localStorage.removeItem('cli_user');
+}
+
+
 
   getToken(): string | null  { return localStorage.getItem('cli_token'); }
   isLoggedIn(): boolean      { return !!this.getToken(); }

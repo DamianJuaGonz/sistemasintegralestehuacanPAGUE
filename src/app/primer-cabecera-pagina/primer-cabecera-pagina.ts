@@ -3,9 +3,8 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 
-@Component({
+@Component({  
   selector: 'app-primer-cabecera-pagina',
-  standalone: true,
   imports: [CommonModule, RouterModule],
   templateUrl: './primer-cabecera-pagina.html',
   styleUrl: './primer-cabecera-pagina.css'
@@ -47,11 +46,11 @@ export class PrimerCabeceraPagina {
   // MENÚ DE USUARIO
   // =====================================
 
-  userMenuItems = [
-    { title: 'Registrar cliente', path: '/registrar-cliente' },
-    { title: 'Login Cliente', path: '/login-cliente' },
-    { title: 'Login Admin', path: '/login-admin' }
-  ];
+userMenuItems = [
+  { title: 'Registrar cliente', path: '/cliente/registro' },
+  { title: 'Login Cliente',     path: '/cliente/login' },
+  { title: 'Login Admin',       path: '/login-admin' }
+];
 
   // Estados de los menús
 

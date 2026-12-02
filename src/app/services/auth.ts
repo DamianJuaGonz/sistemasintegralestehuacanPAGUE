@@ -12,7 +12,7 @@ interface LoginResponse {
 })
 export class Auth  {
   private http = inject(HttpClient);
-  private API  = 'http://localhost/server';
+  private API  = 'http://localhost/server/';
 
   login(gmail: string, contrasena: string): Observable<LoginResponse> {
     return this.http

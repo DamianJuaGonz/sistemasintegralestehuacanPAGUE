@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { ClienteAuth } from '../../services/cliente-auth';
-import { Router } from 'express';
+import { Router } from '@angular/router';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
