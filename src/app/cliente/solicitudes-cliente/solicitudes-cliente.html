@@ -1,0 +1,32 @@
+  <table style="width:100%;border-collapse:collapse;">
+    <thead>
+      <tr style="background:#eee;">
+        <th style="text-align:left;padding:4px;">ID</th>
+        <th style="text-align:left;padding:4px;">Fecha</th>
+        <th style="text-align:left;padding:4px;">Sucursal</th>
+        <th style="text-align:left;padding:4px;">Estado</th>
+        <th style="text-align:left;padding:4px;">Total</th>
+        <th style="text-align:left;padding:4px;">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (s of lista(); track s.id) {
+        <tr style="border-bottom:1px solid #ddd;">
+          <td style="padding:4px;">{{ s.id }}</td>
+          <td style="padding:4px;">{{ s.fecha }}</td>
+          <td style="padding:4px;">{{ s.ubicacion_sucursal || '-' }}</td>
+          <td style="padding:4px;"><b>{{ s.estado_visible }}</b></td>
+          <td style="padding:4px;">{{ s.total_final ?? '-' }}</td>
+          <td style="padding:4px;">
+            @if (s.estado_visible !== 'Enviada') {
+              <a [routerLink]="['/cliente/respuesta', s.respuesta_id]">Ver respuesta</a>
+            }
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="6" style="padding:8px;">Sin solicitudes</td>
+        </tr>
+      }
+    </tbody>
+  </table>

@@ -1,0 +1,38 @@
+<div style="width:800px;margin:30px auto;padding:24px;border:2px solid #444;font-family:Arial;">
+  @if (msg()) { <p style="color:darkred;">{{ msg() }}</p> }
+  @if (resp(); as r) {
+    <h2>Respuesta de servicio #{{ r.id }}</h2>
+    <p><b>Estado:</b> {{ r.estado_orden }}</p>
+    <p><b>Técnico:</b> {{ r.tecnico_asignado }} — <b>Fecha:</b> {{ r.fecha_trabajo }}</p>
+
+    <table style="width:100%;border-collapse:collapse;">
+      <tr style="background:#eee;"><th>Descripción</th><th>Unid.</th><th>P.Unit.</th><th>Subtotal</th></tr>
+      @for (i of [1,2,3,4,5,6,7]; track i) {
+        @if (r['descripcion'+i]) {
+          <tr>
+            <td>{{ r['descripcion'+i] }}</td>
+            <td>{{ r['unidades'+i] }}</td>
+            <td>${{ r['precio_unitario'+i] }}</td>
+            <td>${{ r['subtotal'+i] }}</td>
+          </tr>
+        }
+      }
+      <tr><td colspan="3" style="text-align:right;"><b>Total antes de IVA</b></td><td>${{ r.total_antes_iva }}</td></tr>
+      <tr><td colspan="3" style="text-align:right;"><b>Total final</b></td><td><b>${{ r.total_final }}</b></td></tr>
+    </table>
+
+    <hr />
+    <button (click)="descargarPresupuesto()">📄 Descargar presupuesto PDF</button>
+    <hr />
+
+    @if (r.estado_orden === 'Pendiente') {
+      <h3>Decisión</h3>
+      <label>Firma (opcional):</label>
+      <input type="file" accept="image/png" (change)="onFirma($event)" /><br><br>
+      <button (click)="aceptar()" style="padding:8px 14px;background:#0a0;color:#fff;">✅ Aceptar</button>
+      <button (click)="rechazar()" style="padding:8px 14px;background:#c00;color:#fff;margin-left:8px;">❌ Rechazar</button>
+    }
+  } @else {
+    <p>Cargando...</p>
+  }
+</div>

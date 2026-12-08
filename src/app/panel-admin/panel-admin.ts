@@ -10,21 +10,21 @@ import { Auth } from '../services/auth';
   styleUrl: './panel-admin.css',
 })
 export class PanelAdmin {
-  private auth2   = inject(Auth);
+  private auth   = inject(Auth);
   private router = inject(Router);
 
-  nombre  = JSON.parse(localStorage.getItem('user') ?? '{}').nombre ?? '';
+  nombre  = (JSON.parse(localStorage.getItem('user') ?? '{}')).nombre ?? '';
   mensaje = signal('Consultando...');
 
   constructor() {
-    this.auth2.perfil().subscribe({
-      next: (r) => this.mensaje.set(JSON.stringify(r)),
+    this.auth.perfil().subscribe({
+      next: (r) => this.mensaje.set(JSON.stringify(r, null, 2)),
       error: (e) => this.mensaje.set('Error: ' + (e?.error?.error ?? 'desconocido')),
     });
   }
 
   salir(): void {
-    this.auth2.logout();
+    this.auth.logout();
     this.router.navigate(['/login']);
   }
 }

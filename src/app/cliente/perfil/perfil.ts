@@ -20,7 +20,7 @@ export class Perfil {
   constructor() {
     // Pinta rápido con lo que hay en localStorage
     this.cliente.set(this.auth.getUser());
-
+    alert(""+localStorage.getItem('cli_token')+" : "+this.auth.getUser());
     // Refresca desde el servidor (si falla, dejamos el local)
     this.auth.perfil().subscribe({
       next:  (r) => { this.cliente.set(r.cliente); localStorage.setItem('cli_user', JSON.stringify(r.cliente)); },

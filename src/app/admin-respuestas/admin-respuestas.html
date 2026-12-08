@@ -1,0 +1,76 @@
+<div style="width:1000px;margin:30px auto;padding:24px;border:1px solid #444;font-family:Arial;">
+  <h2>🧾 Respuestas de Servicio</h2>
+  @if (msg()) { <p style="color:darkred;">{{ msg() }}</p> }
+
+  <h3>Crear respuesta</h3>
+  <input type="number" placeholder="Solicitud ID *" [(ngModel)]="solicitud_id" style="width:140px;margin-bottom:4px;" />
+  <input placeholder="Fecha trabajo (YYYY-MM-DD)" [(ngModel)]="fecha_trabajo" style="width:200px;" />
+  <input placeholder="Hora inicio (HH:MM)"       [(ngModel)]="hora_inicio"   style="width:140px;" />
+  <input placeholder="Tiempo estimación"         [(ngModel)]="tiempo_estimacion" style="width:140px;" />
+  <input placeholder="Hora término est. (HH:MM)" [(ngModel)]="hora_termino_est" style="width:160px;" />
+  <input placeholder="Técnico asignado"          [(ngModel)]="tecnico_asignado"  style="width:200px;margin-bottom:8px;" />
+
+  <table style="width:100%;border-collapse:collapse;margin-bottom:8px;">
+    <tr style="background:#eee;">
+      <th style="text-align:left;padding:4px;">#</th>
+      <th style="text-align:left;padding:4px;">Descripción</th>
+      <th style="text-align:left;padding:4px;">Imagen</th>
+      <th style="text-align:left;padding:4px;">Unidades</th>
+      <th style="text-align:left;padding:4px;">P. Unitario</th>
+    </tr>
+    @for (it of items; track $index; let i = $index) {
+      <tr>
+        <td style="padding:4px;">{{ i+1 }}</td>
+        <td><input [(ngModel)]="it.descripcion" style="width:100%;" /></td>
+        <td><input type="file" accept="image/*" (change)="onFileImagen(i, $event)" /></td>
+        <td><input type="number" [(ngModel)]="it.unidades" style="width:80px;" /></td>
+        <td><input type="number" [(ngModel)]="it.precio_unitario" style="width:100px;" /></td>
+      </tr>
+    }
+  </table>
+
+  <label>Firma admin (opcional, PNG base64):</label>
+  <input type="file" accept="image/png" (change)="onFirmaAdmin($event)" />
+  <br><br>
+  <button (click)="crear()" style="padding:8px 14px;">💾 Crear respuesta</button>
+
+  <hr style="margin:24px 0;" />
+
+  <h3>Listado</h3>
+  <select [(ngModel)]="filtroEstado" (change)="cargar()" style="margin-bottom:8px;">
+    <option value="">Todos</option>
+    <option>Pendiente</option><option>Programada</option>
+    <option>En_proceso</option><option>En_pausa</option>
+    <option>Finalizada</option><option>Cancelada</option>
+  </select>
+
+  <table style="width:100%;border-collapse:collapse;">
+    <thead>
+      <tr style="background:#eee;">
+        <th style="text-align:left;padding:4px;">#</th>
+        <th style="text-align:left;padding:4px;">Solicitud</th>
+        <th style="text-align:left;padding:4px;">Cliente</th>
+        <th style="text-align:left;padding:4px;">Estado</th>
+        <th style="text-align:left;padding:4px;">Total</th>
+        <th style="text-align:left;padding:4px;">PDFs</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (r of lista(); track r.id) {
+        <tr style="border-bottom:1px solid #ddd;">
+          <td style="padding:4px;">{{ r.id }}</td>
+          <td style="padding:4px;">{{ r.solicitud_id }}</td>
+          <td style="padding:4px;">{{ r.cliente_nombre }} — {{ r.cliente_empresa }}</td>
+          <td style="padding:4px;"><b>{{ r.estado_orden }}</b></td>
+          <td style="padding:4px;">${{ r.total_final }}</td>
+          <td style="padding:4px;">
+            <button (click)="verPdf('presupuesto', r.id)">📄 Presupuesto</button>
+            <button (click)="verPdf('respuesta_servicio', r.id)">📄 Respuesta</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="6" style="padding:8px;">Sin respuestas</td></tr>
+      }
+    </tbody>
+  </table>
+</div>

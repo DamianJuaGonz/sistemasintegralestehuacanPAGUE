@@ -12,7 +12,7 @@ import { Auth } from '../services/auth';
   styleUrl: './login-admin.css',
 })
 export class LoginAdmin {
-  private auth2   = inject(Auth);
+  private auth2  = inject(Auth);
   private router = inject(Router);
 
   gmail      = '';
