@@ -27,7 +27,7 @@ export class LoginAdmin {
     this.auth2.login(this.gmail, this.contrasena).subscribe({
       next: () => {
         this.loading.set(false);
-        this.router.navigate(['/dashboard']);
+        this.router.navigate(['dashboard']);
       },
       error: (err) => {
         this.loading.set(false);

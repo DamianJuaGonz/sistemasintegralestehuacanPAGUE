@@ -1,0 +1,76 @@
+<div style="width:900px;margin:30px auto;padding:24px;border:1px solid #444;font-family:Arial;">
+  <h2>📸 Reporte de Trabajo — OT #{{ ordenId }}</h2>
+  @if (msg()) { <p style="color:darkred;">{{ msg() }}</p> }
+  @if (finalizada()) {
+    <p style="background:#e0ffe0;padding:8px;border-left:4px solid #0a0;">
+      La orden está <b>Finalizada</b>. Ya no se puede editar.
+    </p>
+  }
+
+  <h3>Datos</h3>
+  <label>Fecha reporte</label>
+  <input type="date" [(ngModel)]="fecha" [disabled]="finalizada()" />
+  <label style="margin-left:12px;">Fecha ejecución</label>
+  <input type="date" [(ngModel)]="fecha_ejecucion" [disabled]="finalizada()" />
+
+  <h3>Descripción del trabajo</h3>
+  <textarea rows="3" [(ngModel)]="descripcion_trabajo" [disabled]="finalizada()"
+            style="width:100%;"></textarea>
+
+  <h3>Evidencia fotográfica</h3>
+  @for (f of fotos; track $index; let i = $index) {
+    <div style="border:1px dashed #ccc;padding:6px;margin-bottom:6px;">
+      <b>Foto {{ i+1 }}</b>
+      @if (!finalizada()) {
+        <input type="file" accept="image/*" (change)="onFoto(i, $event)" />
+      }
+      <textarea placeholder="Descripción de la foto {{i+1}}"
+                [(ngModel)]="f.descripcion"
+                [disabled]="finalizada()"
+                rows="2" style="width:100%;margin-top:4px;"></textarea>
+    </div>
+  }
+
+  <h3>Observaciones</h3>
+  <textarea rows="3" [(ngModel)]="observaciones" [disabled]="finalizada()"
+            style="width:100%;"></textarea>
+
+  <h3>Firmas</h3>
+  <table style="width:100%;">
+    <tr>
+      <td style="width:50%;">
+        <b>Firma del cliente</b><br>
+        @if (reporte()?.firma_cliente) {
+          ✅ Ya firmada
+        } @else if (!finalizada()) {
+          <input type="file" accept="image/png" (change)="onFirmaCliente($event)" />
+        } @else {
+          ❌ No firmada
+        }
+      </td>
+      <td style="width:50%;">
+        <b>Firma del técnico</b><br>
+        @if (reporte()?.firma_tecnico) {
+          ✅ Ya firmada
+        } @else if (!finalizada()) {
+          <input type="file" accept="image/png" (change)="onFirmaTecnico($event)" />
+        } @else {
+          ❌ No firmada
+        }
+      </td>
+    </tr>
+  </table>
+
+  <hr style="margin:16px 0;" />
+
+  @if (!finalizada()) {
+    <button (click)="guardar()" style="padding:8px 14px;">💾 Guardar reporte</button>
+  }
+  <button (click)="descargar()" style="padding:8px 14px;margin-left:8px;">📄 PDF</button>
+  @if (!finalizada() && reporte()?.firma_cliente && reporte()?.firma_tecnico) {
+    <button (click)="finalizar()" style="padding:8px 14px;margin-left:8px;background:#0a0;color:#fff;">
+      ✅ Finalizar orden
+    </button>
+  }
+  <button (click)="volver()" style="padding:8px 14px;margin-left:8px;">← Volver</button>
+</div>

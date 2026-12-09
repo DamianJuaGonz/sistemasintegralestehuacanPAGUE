@@ -1,0 +1,156 @@
+<div style="width:1000px;margin:30px auto;padding:24px;border:1px solid #444;font-family:Arial;">
+  <h2>🛠️ Órdenes de Trabajo</h2>
+  @if (msg()) { <p style="color:darkred;">{{ msg() }}</p> }
+
+  <h3>Crear orden</h3>
+<label>Respuesta programada *</label><br>
+<label style="display:block;margin:8px 0;">
+  <input type="checkbox" [(ngModel)]="form['requiere_ats']" />
+  El trabajo requiere altura <b>&gt; 2 m</b> (generará ATS)
+</label>
+
+<button (click)="cargarProgramadas()" style="margin-bottom:8px;">🔄 Recargar programadas</button>
+<select [(ngModel)]="respuesta_solicitud_id"
+        (change)="onSelectProgramada()"
+        style="width:100%;max-width:800px;margin-bottom:10px;padding:4px;">
+  <option [ngValue]="0">— Selecciona una solicitud programada —</option>
+  @for (p of programadas(); track p.respuesta_id) {
+    <option [ngValue]="p.respuesta_id">
+      #{{ p.respuesta_id }} · Solicitud {{ p.solicitud_id }} ·
+      {{ p.cliente_nombre }} ({{ p.cliente_empresa }}) ·
+      {{ p.ubicacion_sucursal || 'sin sucursal' }} ·
+      ${{ p.total_final }}
+    </option>
+  }
+</select>
+
+@if (programadas().length === 0) {
+  <p style="color:#a00;">
+    No hay respuestas en estado <b>Programada</b> sin OT. Un cliente debe
+    aceptar una respuesta primero.
+  </p>
+}
+
+@if (respuesta_solicitud_id > 0) {
+  @for (p of programadas(); track p.respuesta_id) {
+    @if (p.respuesta_id === respuesta_solicitud_id) {
+      <div style="background:#f4f4f4;padding:8px;margin-bottom:10px;border-left:4px solid #0a0;">
+        <b>Solicitud #{{ p.solicitud_id }}</b> — {{ p.cliente_nombre }} ({{ p.cliente_empresa }})<br>
+        <b>Sucursal:</b> {{ p.ubicacion_sucursal || '-' }}<br>
+        <b>Problema reportado:</b> {{ p.descripcion_problema }}<br>
+        <b>Fecha propuesta:</b> {{ p.fecha_trabajo || '-' }} ·
+        <b>Técnico:</b> {{ p.tecnico_asignado || '-' }} ·
+        <b>Total:</b> ${{ p.total_final }}
+      </div>
+    }
+  }
+}
+  <table style="width:100%;border-collapse:collapse;">
+    <tr>
+      <td>Tipo:</td>
+      <td><select [(ngModel)]="form.tipo_trabajo">
+        <option value="">—</option><option>Instalación</option><option>Mantenimiento</option>
+      </select></td>
+      <td>Equipo/Sistema:</td>
+      <td><select [(ngModel)]="form.equipo_sistema">
+        <option value="">—</option><option>Cámaras</option><option>Alarmas</option>
+      </select></td>
+    </tr>
+  </table>
+
+  <h4>Actividades</h4>
+  @for (i of [1,2,3,4,5]; track i) {
+    <input placeholder="Actividad {{i}}" [(ngModel)]="form['actividad'+i]" style="width:100%;margin-bottom:4px;" />
+  }
+
+  <h4>Materiales</h4>
+  <table style="width:100%;border-collapse:collapse;">
+    <tr style="background:#eee;"><th>Material</th><th>Cantidad</th><th>Descripción</th></tr>
+    @for (i of [1,2,3,4]; track i) {
+      <tr>
+        <td><input [(ngModel)]="form['material'+i]" style="width:100%;" /></td>
+        <td><input type="number" [(ngModel)]="form['cantidad'+i]" style="width:80px;" /></td>
+        <td><input [(ngModel)]="form['descripcion_mat'+i]" style="width:100%;" /></td>
+      </tr>
+    }
+  </table>
+
+  <h4>Personal</h4>
+  <input placeholder="Técnico responsable" [(ngModel)]="form['tecnico_responsable']" style="width:100%;margin-bottom:4px;" />
+  <input placeholder="Técnico apoyo"       [(ngModel)]="form['tecnico_apoyo']"       style="width:100%;margin-bottom:4px;" />
+  <input placeholder="Supervisor"          [(ngModel)]="form['supervisor']"          style="width:100%;margin-bottom:4px;" />
+
+  <h4>Programación</h4>
+  <input type="date" [(ngModel)]="form['fecha_programada']" />
+  <input type="time" [(ngModel)]="form['hora_inicio']" />
+  <input placeholder="Tiempo estimado" [(ngModel)]="form['tiempo_estimado']" />
+  <input type="time" [(ngModel)]="form['hora_termino']" />
+  <input placeholder="Medio de traslado" [(ngModel)]="form['medio_traslado']" />
+
+  <h4>Observaciones</h4>
+  <textarea rows="3" [(ngModel)]="form['observaciones']" style="width:100%;"></textarea>
+
+  <h4>Firmas (opcionales al crear)</h4>
+  <label>Técnico:</label> <input type="file" accept="image/png" (change)="onFirmaTec($event)" /><br>
+  <label>Responsable:</label> <input type="file" accept="image/png" (change)="onFirmaResp($event)" /><br><br>
+
+  <button (click)="crear()" style="padding:8px 14px;">💾 Crear orden</button>
+
+   @if (ultimaOrden(); as u) {
+  @if (u.requiere_ats) {
+    <div style="background:#fff4cc;padding:8px;margin:8px 0;border-left:4px solid #cc9900;">
+      La OT #{{ u.id }} requiere ATS.
+      <button (click)="irAAts()" style="margin-left:8px;">➡️ Crear ATS</button>
+    </div>
+  }
+}
+
+  <hr style="margin:24px 0;" />
+
+  <h3>Listado</h3>
+  <button (click)="cargar()" style="margin-bottom:8px;">🔄 Actualizar</button>
+  <table style="width:100%;border-collapse:collapse;">
+    <thead>
+      <tr style="background:#eee;">
+        <th style="text-align:left;padding:4px;">OT</th>
+        <th style="text-align:left;padding:4px;">Solicitud</th>
+        <th style="text-align:left;padding:4px;">Cliente</th>
+        <th style="text-align:left;padding:4px;">Estado</th>
+        <th style="text-align:left;padding:4px;">Fecha prog.</th>
+        <th style="text-align:left;padding:4px;">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (o of lista(); track o.orden_id) {
+        <tr style="border-bottom:1px solid #ddd;">
+          <td style="padding:4px;">OT-{{ o.orden_id }}</td>
+          <td style="padding:4px;">{{ o.solicitud_id }}</td>
+          <td style="padding:4px;">{{ o.cliente_nombre }} — {{ o.cliente_empresa }}</td>
+          <td style="padding:4px;"><b>{{ o.estado }}</b></td>
+          <td style="padding:4px;">{{ o.fecha_programada || '-' }}</td>
+          <td style="padding:4px;">
+            @if (o.estado === 'Programada') {
+              <button (click)="cambiar(o.orden_id,'En_proceso')">▶️ Iniciar</button>
+            }
+            @if (o.estado === 'En_proceso') {
+              <button (click)="cambiar(o.orden_id,'En_pausa')">⏸️ Pausar</button>
+              <button (click)="cambiar(o.orden_id,'Finalizada')">✅ Finalizar</button>
+            }
+            @if (o.estado === 'En_pausa') {
+              <button (click)="cambiar(o.orden_id,'En_proceso')">▶️ Reanudar</button>
+            }
+            @if (o.estado !== 'Finalizada' && o.estado !== 'Cancelada') {
+              <button (click)="cambiar(o.orden_id,'Cancelada')" style="color:#c00;">❌ Cancelar</button>
+            }
+            <button (click)="verPdf(o.orden_id)">📄 PDF</button>
+            <button (click)="firmarExistente(o.orden_id)">✍️ Firmar</button>
+            <button (click)="irAChecklist(o.orden_id)">🔧 Checklist</button>
+            <button (click)="irAReporte(o.orden_id)">📸 Reporte</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="6" style="padding:8px;">Sin órdenes</td></tr>
+      }
+    </tbody>
+  </table>
+</div>

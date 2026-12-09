@@ -32,6 +32,42 @@
   <label>Firma admin (opcional, PNG base64):</label>
   <input type="file" accept="image/png" (change)="onFirmaAdmin($event)" />
   <br><br>
+  <!-- ============ SOLICITUDES POR ATENDER ============ -->
+<h3>📥 Solicitudes por atender (sin respuesta)</h3>
+<button (click)="cargarSolicitudes()" style="margin-bottom:8px;">🔄 Actualizar</button>
+<table style="width:100%;border-collapse:collapse;margin-bottom:16px;">
+  <thead>
+    <tr style="background:#eef;">
+      <th style="text-align:left;padding:4px;">ID</th>
+      <th style="text-align:left;padding:4px;">Cliente</th>
+      <th style="text-align:left;padding:4px;">Sucursal</th>
+      <th style="text-align:left;padding:4px;">Fecha</th>
+      <th style="text-align:left;padding:4px;">Descripción</th>
+      <th style="text-align:left;padding:4px;">Estado</th>
+      <th style="text-align:left;padding:4px;">Acción</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (s of solicitudesPendientes(); track s.solicitud_id) {
+      <tr style="border-bottom:1px solid #ddd;">
+        <td style="padding:4px;">{{ s.solicitud_id }}</td>
+        <td style="padding:4px;">{{ s.cliente_nombre }} — {{ s.cliente_empresa }}</td>
+        <td style="padding:4px;">{{ s.ubicacion_sucursal || '-' }}</td>
+        <td style="padding:4px;">{{ s.fecha_solicitud }}</td>
+        <td style="padding:4px;max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"
+            [title]="s.descripcion_problema">{{ s.descripcion_problema }}</td>
+        <td style="padding:4px;"><b>{{ s.estado_visible }}</b></td>
+        <td style="padding:4px;">
+          <button (click)="prepararRespuesta(s.solicitud_id)">➕ Crear respuesta</button>
+        </td>
+      </tr>
+    } @empty {
+      <tr><td colspan="7" style="padding:8px;">No hay solicitudes pendientes 🎉</td></tr>
+    }
+  </tbody>
+</table>
+
+<hr style="margin:24px 0;" />
   <button (click)="crear()" style="padding:8px 14px;">💾 Crear respuesta</button>
 
   <hr style="margin:24px 0;" />

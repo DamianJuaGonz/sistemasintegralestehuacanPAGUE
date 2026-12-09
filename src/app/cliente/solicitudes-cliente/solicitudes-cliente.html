@@ -1,3 +1,21 @@
+<div style="width:800px;margin:30px auto;padding:24px;border:1px solid #444;font-family:Arial;">
+  <h2>📝 Solicitudes de mantenimiento</h2>
+  @if (msg()) { <p style="color:darkred;">{{ msg() }}</p> }
+
+  <h3>Nueva solicitud</h3>
+  <input placeholder="Sucursal"          [(ngModel)]="nueva.ubicacion_sucursal" style="width:100%;margin-bottom:4px;" />
+  <input placeholder="Dirección"         [(ngModel)]="nueva.direccion"          style="width:100%;margin-bottom:4px;" />
+  <input placeholder="Área / equipo"     [(ngModel)]="nueva.area_equipo"        style="width:100%;margin-bottom:4px;" />
+  <input placeholder="Responsable sitio" [(ngModel)]="nueva.responsable_sitio"  style="width:100%;margin-bottom:4px;" />
+  <input placeholder="Teléfono contacto" [(ngModel)]="nueva.telefono_contacto"  style="width:100%;margin-bottom:4px;" />
+  <textarea placeholder="Descripción del problema *" [(ngModel)]="nueva.descripcion_problema"
+            rows="4" style="width:100%;margin-bottom:8px;"></textarea>
+  <button (click)="enviar()" style="padding:8px 14px;">📤 Enviar solicitud</button>
+
+  <hr style="margin:24px 0;" />
+
+  <h3>Mis solicitudes</h3>
+  <button (click)="cargar()" style="margin-bottom:8px;">🔄 Actualizar estado</button>
   <table style="width:100%;border-collapse:collapse;">
     <thead>
       <tr style="background:#eee;">
@@ -5,8 +23,9 @@
         <th style="text-align:left;padding:4px;">Fecha</th>
         <th style="text-align:left;padding:4px;">Sucursal</th>
         <th style="text-align:left;padding:4px;">Estado</th>
+        
+        <!--<th style="text-align:left;padding:4px;">Estado</th>-->
         <th style="text-align:left;padding:4px;">Total</th>
-        <th style="text-align:left;padding:4px;">Acciones</th>
       </tr>
     </thead>
     <tbody>
@@ -15,18 +34,31 @@
           <td style="padding:4px;">{{ s.id }}</td>
           <td style="padding:4px;">{{ s.fecha }}</td>
           <td style="padding:4px;">{{ s.ubicacion_sucursal || '-' }}</td>
-          <td style="padding:4px;"><b>{{ s.estado_visible }}</b></td>
-          <td style="padding:4px;">{{ s.total_final ?? '-' }}</td>
+
+          
+
           <td style="padding:4px;">
             @if (s.estado_visible !== 'Enviada') {
-              <a [routerLink]="['/cliente/respuesta', s.respuesta_id]">Ver respuesta</a>
+               <!--
+              @if (s.estado_visible === 'En_proceso' || s.estado_visible === 'En_pausa' || s.estado_visible === 'Finalizada') {
+                <a [routerLink]="['/cliente/orden', s.id]">Ver orden de trabajo</a>
+              }@else{
+                -->
+                <a [routerLink]="['/cliente/respuesta', s.respuesta_id]">{{ s.estado_visible }}</a>
+              <!--}    -->         
+
+            }@else{
+<td style="padding:4px;"><b>{{ s.estado_visible }}</b></td>
             }
           </td>
+          
+          <!--<td style="padding:4px;"><b>{{ s.estado_visible }}</b></td>-->
+
+          <td style="padding:4px;">{{ s.total_final ?? '-' }}</td>
         </tr>
       } @empty {
-        <tr>
-          <td colspan="6" style="padding:8px;">Sin solicitudes</td>
-        </tr>
+        <tr><td colspan="5" style="padding:8px;">Sin solicitudes</td></tr>
       }
     </tbody>
   </table>
+</div>

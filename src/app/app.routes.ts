@@ -5,6 +5,22 @@ import { clienteGuard } from './guards/cliente-guard';
 
 export const routes: Routes = [
 
+  { path: 'dashboard/reporte/:ordenId',
+  loadComponent: () => import('./admin-reporte/admin-reporte').then(m => m.AdminReporte),
+  canActivate: [authGuard] },
+  { path: 'dashboard/checklist/:ordenId',
+  loadComponent: () => import('./admin-checklist/admin-checklist').then(m => m.AdminChecklist),
+  canActivate: [authGuard] },
+  
+  { path: 'dashboard/ats/:ordenId',
+  loadComponent: () => import('./admin-ats/admin-ats').then(m => m.AdminAts),
+  canActivate: [authGuard] },
+  
+  { path: 'cliente/orden/:id',
+  loadComponent: () => import('./cliente/orden-cliente/orden-cliente').then(m => m.OrdenCliente),
+  canActivate: [clienteGuard] },
+
+
   { path: 'cliente/solicitudes',
   loadComponent: () => import('./cliente/solicitudes-cliente/solicitudes-cliente').then(m => m.SolicitudesCliente),
   canActivate: [clienteGuard] },
@@ -26,7 +42,9 @@ export const routes: Routes = [
   // Cliente (preparado)
   { path: 'cliente/registro',
     loadComponent: () => import('./cliente/registro/registro').then(m => m.Registro) },
- 
+ { path: 'dashboard/ordenes',
+  loadComponent: () => import('./admin-ordenes/admin-ordenes').then(m => m.AdminOrdenes),
+  canActivate: [authGuard] },
  
     { path: 'cliente/login',
     loadComponent: () => import('./cliente/login-cliente/login-cliente').then(m => m.LoginCliente) },

@@ -1,11 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Auth } from '../services/auth';
 
 @Component({
   //standalone: true,
   selector: 'app-panel-admin',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './panel-admin.html',
   styleUrl: './panel-admin.css',
 })

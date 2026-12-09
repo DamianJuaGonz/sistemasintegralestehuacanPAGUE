@@ -15,7 +15,7 @@ export class Perfil {
   private router = inject(Router);
 
   cliente = signal<Cliente | null>(null);
-  error   = signal('');
+  error   = signal(''); 
 
   constructor() {
     // Pinta rápido con lo que hay en localStorage

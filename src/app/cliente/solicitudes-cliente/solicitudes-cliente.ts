@@ -22,9 +22,18 @@ export class SolicitudesCliente
     responsable_sitio: '', telefono_contacto: '', descripcion_problema: ''
   };
 
-  constructor() { this.cargar(); }
+  constructor() { this.cargar();
+
+
+   }
 
   cargar(): void {
+
+    
+    //alert(""+localStorage.getItem('cli_token')+" : "+this.auth.getUser());
+
+
+
     this.auth.listarSolicitudes().subscribe({
       next: (r) => this.lista.set(r.solicitudes),
       error: (e) => this.msg.set('Error: ' + (e?.error?.error ?? 'desconocido')),

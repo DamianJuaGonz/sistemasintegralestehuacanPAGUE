@@ -26,7 +26,7 @@ export class LoginCliente  {
     this.auth.login(this.correo, this.contrasena).subscribe({
       next: () => {
         this.loading.set(false);
-        this.router.navigate(['/cliente/perfil']);
+        this.router.navigate(['cliente/solicitudes']);
       },
       error: (e) => {
         this.loading.set(false);

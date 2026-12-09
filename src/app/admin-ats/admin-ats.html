@@ -1,0 +1,68 @@
+<div style="width:900px;margin:30px auto;padding:24px;border:1px solid #444;font-family:Arial;">
+  <h2>📋 ATS — Análisis de Trabajo Seguro</h2>
+  @if (msg()) { <p style="color:darkred;">{{ msg() }}</p> }
+
+  <p><b>OT ID:</b> {{ ordenTrabajoId }}</p>
+
+  @if (!ats()) {
+    <h3>Crear ATS</h3>
+    <input placeholder="Área"      [(ngModel)]="area"      style="width:100%;margin-bottom:4px;" />
+    <input placeholder="Ubicación" [(ngModel)]="ubicacion" style="width:100%;margin-bottom:8px;" />
+
+    <table style="width:100%;border-collapse:collapse;">
+      <tr style="background:#eee;"><th>Rol</th><th>Nombre</th><th>Firma (PNG opcional)</th></tr>
+      <tr>
+        <td>Elaboró</td>
+        <td><input [(ngModel)]="crearForm.elaboro_nombre"  style="width:100%;" /></td>
+        <td><input type="file" accept="image/png" (change)="onFirmaCrear('elaboro', $event)" /></td>
+      </tr>
+      <tr>
+        <td>Revisó</td>
+        <td><input [(ngModel)]="crearForm.reviso_nombre"   style="width:100%;" /></td>
+        <td><input type="file" accept="image/png" (change)="onFirmaCrear('reviso', $event)" /></td>
+      </tr>
+      <tr>
+        <td>Autorizó</td>
+        <td><input [(ngModel)]="crearForm.autorizo_nombre" style="width:100%;" /></td>
+        <td><input type="file" accept="image/png" (change)="onFirmaCrear('autorizo', $event)" /></td>
+      </tr>
+    </table>
+    <button (click)="crear()" style="padding:8px 14px;margin-top:8px;">💾 Crear ATS</button>
+  } @else {
+    @let a = ats()!;
+    <h3>ATS #{{ a.id }} — {{ a.fecha }}</h3>
+    <p><b>Área:</b> {{ a.area }} — <b>Ubicación:</b> {{ a.ubicacion }}</p>
+
+    <table style="width:100%;border-collapse:collapse;">
+      <tr style="background:#eee;"><th>Rol</th><th>Nombre</th><th>Firmado</th><th>Fecha</th></tr>
+      <tr>
+        <td>Elaboró</td><td>{{ a.elaboro_nombre }}</td>
+        <td>{{ a.elaboro_fecha ? '✅' : '❌' }}</td>
+        <td>{{ a.elaboro_fecha || '-' }}</td>
+      </tr>
+      <tr>
+        <td>Revisó</td><td>{{ a.reviso_nombre }}</td>
+        <td>{{ a.reviso_fecha ? '✅' : '❌' }}</td>
+        <td>{{ a.reviso_fecha || '-' }}</td>
+      </tr>
+      <tr>
+        <td>Autorizó</td><td>{{ a.autorizo_nombre }}</td>
+        <td>{{ a.autorizo_fecha ? '✅' : '❌' }}</td>
+        <td>{{ a.autorizo_fecha || '-' }}</td>
+      </tr>
+    </table>
+
+    <h4>Firmar individualmente</h4>
+    <select [(ngModel)]="firmaRol">
+      <option value="elaboro">Elaboró</option>
+      <option value="reviso">Revisó</option>
+      <option value="autorizo">Autorizó</option>
+    </select>
+    <input placeholder="Nombre" [(ngModel)]="firmaNombre" style="margin:0 6px;" />
+    <input type="file" accept="image/png" (change)="onFirmaIndividual($event)" />
+    <button (click)="firmar()" style="margin-left:6px;">✍️ Firmar</button>
+
+    <hr />
+    <button (click)="verPdf()">📄 Descargar PDF</button>
+  }
+</div>

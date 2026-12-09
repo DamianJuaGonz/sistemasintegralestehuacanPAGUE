@@ -3,5 +3,14 @@
       <p>Estás logueado como: <b>{{ nombre }}</b></p>
       <p>Respuesta del servidor:</p>
       <pre style="background:#f4f4f4;padding:10px;">{{ mensaje() }}</pre>
+      <button routerLink="/dashboard/clientes" style="padding:8px 14px;margin-top:8px;">
+  👥 Ver clientes
+</button>
+<button routerLink="/dashboard/respuestas" style="padding:8px 14px;margin-top:8px;">
+  🧾 Respuestas de servicio
+</button>
+<button routerLink="/dashboard/ordenes" style="padding:8px 14px;margin-top:8px;">
+  🛠️ Órdenes de trabajo
+</button>
       <button (click)="salir()">Cerrar sesión</button>
     </div>

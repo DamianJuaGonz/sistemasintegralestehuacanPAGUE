@@ -1,0 +1,11 @@
+<div style="width:800px;margin:30px auto;padding:24px;border:2px solid #444;font-family:Arial;">
+  @if (msg()) { <p style="color:darkred;">{{ msg() }}</p> }
+  @if (orden(); as o) {
+    <h2>🛠️ Orden de Trabajo OT-{{ o.id }}</h2>
+    <p><b>Estado:</b> {{ o['estado'] }}</p>
+    <p><b>Tipo:</b> {{ o.tipo_trabajo }} — <b>Equipo:</b> {{ o.equipo_sistema }}</p>
+    <p><b>Fecha programada:</b> {{ o['fecha_programada'] }} {{ o['hora_inicio'] }}</p>
+    <p><b>Técnico:</b> {{ o['tecnico_responsable'] }}</p>
+    <button (click)="descargar()">📄 Descargar PDF</button>
+  } @else { <p>Cargando...</p> }
+</div>

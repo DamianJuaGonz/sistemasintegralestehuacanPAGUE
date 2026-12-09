@@ -1,0 +1,64 @@
+<div style="width:1000px;margin:30px auto;padding:24px;border:1px solid #444;font-family:Arial;">
+  <h2>🔧 Checklist de herramientas — OT #{{ ordenId }}</h2>
+  @if (msg()) { <p style="color:darkred;">{{ msg() }}</p> }
+
+  @if (finalizada()) {
+    <p style="background:#ffe0e0;padding:8px;border-left:4px solid #c00;">
+      La orden está <b>Finalizada</b>; el checklist ya no se puede editar.
+    </p>
+  }
+
+  <h3>Datos generales</h3>
+  <input placeholder="Cliente" [(ngModel)]="cliente" style="width:300px;margin-right:8px;"
+         [disabled]="finalizada()" />
+  <input type="date" [(ngModel)]="fecha" [disabled]="finalizada()" />
+
+  <h3>Herramientas y equipo</h3>
+  <table style="width:100%;border-collapse:collapse;">
+    <thead>
+      <tr style="background:#eee;">
+        <th style="text-align:left;padding:4px;">Herramienta</th>
+        <th style="width:80px;">Cant.</th>
+        <th style="width:80px;">Entrada</th>
+        <th style="width:80px;">Salida</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (h of herramientas; track h.key) {
+        @let it = items()[h.key];
+        <tr style="border-bottom:1px solid #ddd;">
+          <td style="padding:4px;">{{ h.label }}</td>
+          <td style="text-align:center;">
+            <input type="number" min="0"
+                   [(ngModel)]="it.cant"
+                   [disabled]="finalizada()"
+                   style="width:70px;" />
+          </td>
+          <td style="text-align:center;">
+            <input type="checkbox"
+                   [(ngModel)]="it.entrada"
+                   [disabled]="finalizada()" />
+          </td>
+          <td style="text-align:center;">
+            <input type="checkbox"
+                   [(ngModel)]="it.salida"
+                   [disabled]="finalizada()" />
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <h3>Notas</h3>
+  <textarea rows="4" [(ngModel)]="notas" [disabled]="finalizada()" style="width:100%;"></textarea>
+
+  <hr style="margin:16px 0;" />
+
+  <button (click)="guardar()" [disabled]="finalizada()" style="padding:8px 14px;">
+    💾 {{ existe() ? 'Actualizar checklist' : 'Crear checklist' }}
+  </button>
+  <button (click)="descargar()" style="padding:8px 14px;margin-left:8px;" [disabled]="!existe()">
+    📄 Descargar PDF
+  </button>
+  <button (click)="volver()" style="padding:8px 14px;margin-left:8px;">← Volver</button>
+</div>
